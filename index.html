@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="通过 GitHub 进入个人 Skill Hub，浏览和下载技能。">
+  <title>Skill Hub</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Segoe UI", "Microsoft YaHei UI", system-ui, sans-serif;
+      color: #172543;
+      background: #eef3fa;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      display: grid;
+      min-height: 100svh;
+      margin: 0;
+      padding: clamp(18px, 5vw, 56px);
+      place-items: center;
+    }
+    main {
+      display: grid;
+      grid-template-columns: 1fr minmax(240px, 40%);
+      width: min(100%, 920px);
+      overflow: hidden;
+      border: 1px solid #d9e2f0;
+      border-radius: 24px;
+      background: #fff;
+      box-shadow: 0 20px 58px #18315b14;
+    }
+    .content { padding: clamp(28px, 7vw, 72px); }
+    h1 {
+      margin: 0;
+      font-size: clamp(3rem, 8vw, 5.35rem);
+      font-weight: 750;
+      line-height: 1.04;
+      letter-spacing: -.06em;
+    }
+    p { margin: 18px 0 26px; color: #475976; line-height: 1.7; }
+    .enter {
+      display: inline-flex;
+      min-height: 48px;
+      align-items: center;
+      padding: 10px 21px;
+      border-radius: 9px;
+      background: #214aab;
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .enter:hover { background: #183b8e; }
+    .enter:focus-visible { outline: 3px solid #214aab; outline-offset: 5px; }
+    .access { margin: 12px 0 0; font-size: .875rem; }
+    .art {
+      display: grid;
+      min-height: 190px;
+      place-items: center;
+      background:
+        radial-gradient(circle at 85% 90%, #2e67c2, transparent 55%),
+        repeating-linear-gradient(0deg, transparent 0 24px, #b8cfff17 24px 25px),
+        repeating-linear-gradient(90deg, transparent 0 24px, #b8cfff17 24px 25px),
+        #162a53;
+    }
+    .folder {
+      position: relative;
+      width: 106px;
+      height: 73px;
+      margin-top: 14px;
+      border: 2px solid #bad1ff;
+      border-radius: 4px 12px 12px;
+      background: #315eaa;
+      box-shadow: 11px 11px 0 #0f2042a8;
+    }
+    .folder::before {
+      position: absolute;
+      inset: -16px auto auto -2px;
+      width: 45px;
+      height: 14px;
+      border: 2px solid #bad1ff;
+      border-bottom: 0;
+      border-radius: 6px 7px 0 0;
+      background: #315eaa;
+      content: "";
+    }
+    .folder::after {
+      position: absolute;
+      inset: 26px 19px auto;
+      height: 5px;
+      border-radius: 6px;
+      background: #dce7ff;
+      box-shadow: 0 12px 0 #a3bcf2;
+      content: "";
+    }
+    @media (max-width: 610px) {
+      main { grid-template-columns: 1fr; }
+      .art { grid-row: 1; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="content" aria-labelledby="title">
+      <h1 id="title">Skill Hub</h1>
+      <p>浏览技能分类、查看使用说明并下载 ZIP。</p>
+      <a class="enter" href="https://github.com/handsome12138/skill-hub#skill-hub">进入 GitHub 技能库</a>
+      <p class="access">请使用有仓库访问权限的 GitHub 账号。</p>
+    </section>
+    <div class="art" aria-hidden="true"><div class="folder"></div></div>
+  </main>
+</body>
+</html>
