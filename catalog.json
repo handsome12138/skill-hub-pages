@@ -1,0 +1,20 @@
+[
+  {
+    "name": "会议纪要",
+    "description": "把会议转写或笔记整理成决定、行动项和待确认问题。",
+    "source": "owned",
+    "category": "工作用",
+    "tags": ["会议", "协作"],
+    "url": "https://github.com/handsome12138/skill-hub/blob/main/skills/meeting-notes/SKILL.md",
+    "downloadUrl": "https://github.com/handsome12138/skill-hub/blob/main/docs/downloads/meeting-notes.zip?raw=true"
+  },
+  {
+    "name": "周末计划",
+    "description": "按时间、地点、预算和偏好安排周末行程。",
+    "source": "owned",
+    "category": "生活用",
+    "tags": ["出行", "计划"],
+    "url": "https://github.com/handsome12138/skill-hub/blob/main/skills/weekend-planner/SKILL.md",
+    "downloadUrl": "https://github.com/handsome12138/skill-hub/blob/main/docs/downloads/weekend-planner.zip?raw=true"
+  }
+]
