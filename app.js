@@ -104,7 +104,7 @@ function renderResults() {
 }
 
 async function loadCatalog() {
-  const response = await fetch("./catalog.json");
+  const response = await fetch("./catalog.json", { cache: "no-cache" });
   if (!response.ok) throw new Error("Catalog request failed");
   const entries = await response.json();
   if (!Array.isArray(entries)) throw new Error("Catalog must be a list");
