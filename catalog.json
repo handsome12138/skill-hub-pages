@@ -16,5 +16,14 @@
     "tags": ["出行", "计划"],
     "url": "https://github.com/handsome12138/skill-hub/blob/main/skills/weekend-planner/SKILL.md",
     "downloadUrl": "https://github.com/handsome12138/skill-hub/blob/main/docs/downloads/weekend-planner.zip?raw=true"
+  },
+  {
+    "name": "Frontend Design · Anthropic",
+    "description": "Anthropic 官方前端设计 Skill，适合新建网页或改版时确定视觉方向、排版、配色和布局。",
+    "source": "external",
+    "category": "工作用",
+    "tags": ["前端设计", "界面设计", "frontend-design"],
+    "url": "https://github.com/anthropics/skills/tree/main/skills/frontend-design",
+    "downloadUrl": "https://raw.githubusercontent.com/anthropics/skills/main/skills/frontend-design/SKILL.md"
   }
 ]
