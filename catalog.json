@@ -25,5 +25,14 @@
     "tags": ["前端设计", "界面设计", "frontend-design"],
     "url": "https://github.com/anthropics/skills/tree/main/skills/frontend-design",
     "downloadUrl": "https://raw.githubusercontent.com/anthropics/skills/main/skills/frontend-design/SKILL.md"
+  },
+  {
+    "name": "Webapp Testing · Anthropic",
+    "description": "用 Playwright 测试本地 Web 应用，验证页面交互、查看截图和浏览器日志。",
+    "source": "external",
+    "category": "工作用",
+    "tags": ["前端测试", "Playwright", "webapp-testing"],
+    "url": "https://github.com/anthropics/skills/tree/main/skills/webapp-testing",
+    "downloadUrl": "https://www.skills.sh/anthropics/skills/webapp-testing"
   }
 ]
