@@ -25,5 +25,14 @@
     "tags": ["前端测试", "Playwright", "webapp-testing"],
     "url": "https://github.com/anthropics/skills/tree/main/skills/webapp-testing",
     "downloadUrl": "https://www.skills.sh/anthropics/skills/webapp-testing"
+  },
+  {
+    "name": "我的 Skill Hub",
+    "description": "记录技能库入口和维护流程，涵盖自有 Skill 打包、外源收录和 Pages 发布核对。",
+    "source": "owned",
+    "category": "工作用",
+    "tags": ["技能库", "维护", "GitHub Pages", "myskillhub"],
+    "url": "https://github.com/handsome12138/skill-hub/blob/main/skills/myskillhub/SKILL.md",
+    "downloadUrl": "https://github.com/handsome12138/skill-hub/blob/main/docs/downloads/myskillhub.zip?raw=true"
   }
 ]
