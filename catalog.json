@@ -1,21 +1,12 @@
 [
   {
-    "name": "会议纪要",
-    "description": "把会议转写或笔记整理成决定、行动项和待确认问题。",
+    "name": "IMAP 邮箱",
+    "description": "检查已配置的 IMAP 邮箱，汇总重要未读邮件与建议处理事项。",
     "source": "owned",
     "category": "工作用",
-    "tags": ["会议", "协作"],
-    "url": "https://github.com/handsome12138/skill-hub/blob/main/skills/meeting-notes/SKILL.md",
-    "downloadUrl": "https://github.com/handsome12138/skill-hub/blob/main/docs/downloads/meeting-notes.zip?raw=true"
-  },
-  {
-    "name": "周末计划",
-    "description": "按时间、地点、预算和偏好安排周末行程。",
-    "source": "owned",
-    "category": "生活用",
-    "tags": ["出行", "计划"],
-    "url": "https://github.com/handsome12138/skill-hub/blob/main/skills/weekend-planner/SKILL.md",
-    "downloadUrl": "https://github.com/handsome12138/skill-hub/blob/main/docs/downloads/weekend-planner.zip?raw=true"
+    "tags": ["IMAP", "邮箱", "未读邮件", "imap-email"],
+    "url": "https://github.com/handsome12138/skill-hub/blob/main/skills/imap-email/SKILL.md",
+    "downloadUrl": "https://github.com/handsome12138/skill-hub/blob/main/docs/downloads/imap-email.zip?raw=true"
   },
   {
     "name": "Frontend Design · Anthropic",
