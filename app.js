@@ -9,7 +9,10 @@ const grid = document.querySelector("#skill-grid");
 const empty = document.querySelector("#empty-state");
 const template = document.querySelector("#skill-card");
 const sourceButtons = document.querySelectorAll("button[data-source]");
+const directionSection = document.querySelector("#direction-section");
 const directionFilters = document.querySelector("#direction-filters");
+const reset = document.querySelector("#reset-filters");
+const accessNote = document.querySelector("#access-note");
 
 let skills = [];
 let selectedSource = "";
@@ -64,7 +67,7 @@ function renderCard(skill) {
   const directionBadge = card.querySelector("[data-direction]");
   directionBadge.textContent = skill.direction;
   directionBadge.hidden = !skill.direction;
-  card.querySelector("h2").textContent = skill.name;
+  card.querySelector("h3").textContent = skill.name;
   card.querySelector(".description").textContent = skill.description;
 
   const tags = card.querySelector(".tags");
@@ -95,7 +98,8 @@ function renderCard(skill) {
 }
 
 function renderResults() {
-  const terms = search.value.trim().toLowerCase().split(/\s+/u);
+  const query = search.value.trim().toLowerCase();
+  const terms = query ? query.split(/\s+/u) : [];
   const matches = skills.filter(skill =>
     (!selectedSource || skill.source === selectedSource) &&
     (!selectedDirection || skill.direction === selectedDirection) &&
@@ -106,11 +110,21 @@ function renderResults() {
   grid.replaceChildren(...matches.map(renderCard));
   count.textContent = `${matches.length} 个 Skill`;
   empty.hidden = matches.length > 0;
+  reset.hidden = !(selectedSource || selectedDirection || category.value || query);
+  accessNote.hidden = !matches.some(skill => skill.source === "owned");
   if (!matches.length) {
     const hasExternal = skills.some(skill => skill.source === "external");
     empty.textContent = selectedSource === "external" && !hasExternal
       ? "还没有外源收藏。"
-      : "没有符合当前条件的 Skill。";
+      : skills.length
+        ? "没有符合条件的 Skill。可以调整关键词或清除筛选。"
+        : "目录里还没有 Skill。";
+  }
+}
+
+function updatePressed(buttons, activeButton) {
+  for (const button of buttons) {
+    button.setAttribute("aria-pressed", String(button === activeButton));
   }
 }
 
@@ -118,9 +132,7 @@ function connectFilterButtons(buttons, select) {
   for (const button of buttons) {
     button.addEventListener("click", () => {
       select(button);
-      for (const choice of buttons) {
-        choice.setAttribute("aria-pressed", String(choice === button));
-      }
+      updatePressed(buttons, button);
       renderResults();
     });
   }
@@ -156,15 +168,27 @@ async function loadCatalog() {
     button.setAttribute("aria-pressed", "false");
     directionFilters.append(button);
   }
-  directionFilters.hidden = directions.length === 0;
+  directionSection.hidden = directions.length === 0;
+  const directionButtons = directionFilters.querySelectorAll("button");
 
   connectFilterButtons(sourceButtons, button => { selectedSource = button.dataset.source; });
-  connectFilterButtons(directionFilters.querySelectorAll("button"), button => {
+  connectFilterButtons(directionButtons, button => {
     selectedDirection = button.dataset.directionFilter;
   });
   category.addEventListener("change", renderResults);
   search.addEventListener("input", renderResults);
+  reset.addEventListener("click", () => {
+    selectedSource = "";
+    selectedDirection = "";
+    category.value = "";
+    search.value = "";
+    updatePressed(sourceButtons, sourceButtons[0]);
+    updatePressed(directionButtons, directionButtons[0]);
+    search.focus();
+    renderResults();
+  });
   filters.disabled = false;
+  search.disabled = false;
   renderResults();
 }
 
