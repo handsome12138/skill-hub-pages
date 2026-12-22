@@ -8,10 +8,12 @@ const count = document.querySelector("#result-count");
 const grid = document.querySelector("#skill-grid");
 const empty = document.querySelector("#empty-state");
 const template = document.querySelector("#skill-card");
-const sourceButtons = [...document.querySelectorAll("button[data-source]")];
+const sourceButtons = document.querySelectorAll("button[data-source]");
+const directionFilters = document.querySelector("#direction-filters");
 
 let skills = [];
 let selectedSource = "";
+let selectedDirection = "";
 
 function isWebUrl(value) {
   if (typeof value !== "string") return false;
@@ -32,6 +34,10 @@ function readEntry(entry) {
       throw new Error(`Missing skill field: ${field}`);
     }
   }
+  const direction = entry.direction ?? "";
+  if (typeof direction !== "string") {
+    throw new Error("Invalid skill direction");
+  }
   const tags = entry.tags ?? [];
   if (!Array.isArray(tags) || tags.some(tag => typeof tag !== "string" || !tag.trim())) {
     throw new Error("Invalid skill tags");
@@ -45,6 +51,7 @@ function readEntry(entry) {
     name: entry.name.trim(),
     description: entry.description.trim(),
     category: entry.category.trim(),
+    direction: direction.trim(),
     tags: [...new Set(tags.map(tag => tag.trim()))],
   };
 }
@@ -54,6 +61,9 @@ function renderCard(skill) {
   card.dataset.source = skill.source;
   card.querySelector("[data-category]").textContent = skill.category;
   card.querySelector("[data-source-label]").textContent = sourceLabels.get(skill.source);
+  const directionBadge = card.querySelector("[data-direction]");
+  directionBadge.textContent = skill.direction;
+  directionBadge.hidden = !skill.direction;
   card.querySelector("h2").textContent = skill.name;
   card.querySelector(".description").textContent = skill.description;
 
@@ -88,6 +98,7 @@ function renderResults() {
   const terms = search.value.trim().toLowerCase().split(/\s+/u);
   const matches = skills.filter(skill =>
     (!selectedSource || skill.source === selectedSource) &&
+    (!selectedDirection || skill.direction === selectedDirection) &&
     (!category.value || skill.category === category.value) &&
     terms.every(term => skill.searchText.includes(term))
   );
@@ -103,6 +114,18 @@ function renderResults() {
   }
 }
 
+function connectFilterButtons(buttons, select) {
+  for (const button of buttons) {
+    button.addEventListener("click", () => {
+      select(button);
+      for (const choice of buttons) {
+        choice.setAttribute("aria-pressed", String(choice === button));
+      }
+      renderResults();
+    });
+  }
+}
+
 async function loadCatalog() {
   const response = await fetch("./catalog.json", { cache: "no-cache" });
   if (!response.ok) throw new Error("Catalog request failed");
@@ -110,7 +133,8 @@ async function loadCatalog() {
   if (!Array.isArray(entries)) throw new Error("Catalog must be a list");
   skills = entries.map(readEntry).map(skill => ({
     ...skill,
-    searchText: [skill.name, skill.description, skill.category, ...skill.tags].join(" ").toLowerCase(),
+    searchText: [skill.name, skill.description, skill.category, skill.direction, ...skill.tags]
+      .join(" ").toLowerCase(),
   }));
 
   const categories = [...new Set(skills.map(skill => skill.category))];
@@ -122,15 +146,22 @@ async function loadCatalog() {
     category.append(option);
   }
 
-  for (const button of sourceButtons) {
-    button.addEventListener("click", () => {
-      selectedSource = button.dataset.source;
-      for (const choice of sourceButtons) {
-        choice.setAttribute("aria-pressed", String(choice === button));
-      }
-      renderResults();
-    });
+  const directions = [...new Set(skills.map(skill => skill.direction).filter(Boolean))];
+  directions.sort((left, right) => left.localeCompare(right, "zh-CN"));
+  for (const name of directions) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.dataset.directionFilter = name;
+    button.textContent = name;
+    button.setAttribute("aria-pressed", "false");
+    directionFilters.append(button);
   }
+  directionFilters.hidden = directions.length === 0;
+
+  connectFilterButtons(sourceButtons, button => { selectedSource = button.dataset.source; });
+  connectFilterButtons(directionFilters.querySelectorAll("button"), button => {
+    selectedDirection = button.dataset.directionFilter;
+  });
   category.addEventListener("change", renderResults);
   search.addEventListener("input", renderResults);
   filters.disabled = false;

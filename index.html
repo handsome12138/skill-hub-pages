@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="浏览自有 Skill 和外源收藏，按分类查找并前往下载。">
+  <meta name="description" content="浏览自有 Skill 和外源收藏，按来源、方向和分类查找。">
   <title>Skill Hub</title>
-  <link rel="stylesheet" href="./styles.css">
-  <script src="./app.js?v=2" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=2">
+  <script src="./app.js?v=3" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -19,16 +19,21 @@
   <main class="shell">
     <section class="intro" aria-labelledby="page-title">
       <h1 id="page-title">我的 Skill 库</h1>
-      <p>按分类查找自有技能和外源收藏。</p>
+      <p>按来源、方向和分类查找 Skill。</p>
     </section>
 
     <section class="catalog" aria-label="技能目录">
       <fieldset id="filters" class="filters" disabled>
         <legend class="sr-only">筛选技能</legend>
-        <div class="source-switch" role="group" aria-label="按来源筛选">
-          <button type="button" data-source="" aria-pressed="true">全部</button>
-          <button type="button" data-source="owned" aria-pressed="false">自有</button>
-          <button type="button" data-source="external" aria-pressed="false">外源</button>
+        <div class="filter-groups">
+          <div class="source-switch" role="group" aria-label="按来源筛选">
+            <button type="button" data-source="" aria-pressed="true">全部</button>
+            <button type="button" data-source="owned" aria-pressed="false">自有</button>
+            <button type="button" data-source="external" aria-pressed="false">外源</button>
+          </div>
+          <div id="direction-filters" class="source-switch" role="group" aria-label="按方向筛选" hidden>
+            <button type="button" data-direction-filter="" aria-pressed="true">全部方向</button>
+          </div>
         </div>
         <div class="filter-fields">
           <select id="category" aria-label="按分类筛选">
@@ -54,6 +59,7 @@
       <div class="card-meta">
         <span class="badge" data-category></span>
         <span class="badge" data-source-label></span>
+        <span class="badge" data-direction hidden></span>
       </div>
       <h2></h2>
       <p class="description"></p>

@@ -13,6 +13,7 @@
     "description": "Anthropic 官方前端设计 Skill，适合新建网页或改版时确定视觉方向、排版、配色和布局。",
     "source": "external",
     "category": "工作用",
+    "direction": "前端",
     "tags": ["前端设计", "界面设计", "frontend-design"],
     "url": "https://github.com/anthropics/skills/tree/main/skills/frontend-design",
     "downloadUrl": "https://raw.githubusercontent.com/anthropics/skills/main/skills/frontend-design/SKILL.md"
@@ -22,6 +23,7 @@
     "description": "用 Playwright 测试本地 Web 应用，验证页面交互、查看截图和浏览器日志。",
     "source": "external",
     "category": "工作用",
+    "direction": "前端",
     "tags": ["前端测试", "Playwright", "webapp-testing"],
     "url": "https://github.com/anthropics/skills/tree/main/skills/webapp-testing",
     "downloadUrl": "https://www.skills.sh/anthropics/skills/webapp-testing"
@@ -34,5 +36,15 @@
     "tags": ["技能库", "维护", "GitHub Pages", "myskillhub"],
     "url": "https://github.com/handsome12138/skill-hub/blob/main/skills/myskillhub/SKILL.md",
     "downloadUrl": "https://github.com/handsome12138/skill-hub/blob/main/docs/downloads/myskillhub.zip?raw=true"
+  },
+  {
+    "name": "UI/UX Pro Max",
+    "description": "为网页和应用界面生成设计系统，提供布局、配色、排版和交互建议。",
+    "source": "external",
+    "category": "工作用",
+    "direction": "前端",
+    "tags": ["UI/UX", "设计系统", "前端设计", "ui-ux-pro-max"],
+    "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+    "downloadUrl": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill#installation"
   }
 ]

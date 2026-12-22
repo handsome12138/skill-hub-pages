@@ -100,6 +100,7 @@ h1, h2, p { margin: 0; }
   padding: 0;
   border: 0;
 }
+.filter-groups { display: flex; flex-wrap: wrap; gap: 10px; }
 .source-switch {
   display: inline-flex;
   flex-wrap: wrap;
@@ -175,6 +176,7 @@ h1, h2, p { margin: 0; }
   overflow-wrap: anywhere;
 }
 .badge[data-category] { background: #e8effe; color: #234790; font-weight: 650; }
+.badge[data-direction] { background: #efe9fa; color: #593880; font-weight: 650; }
 .skill-card[data-source="external"] [data-source-label] { color: #195947; background: #e4f4ec; }
 .skill-card h2 { font-size: 1.35rem; line-height: 1.3; }
 .description { color: var(--muted); }
