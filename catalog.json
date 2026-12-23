@@ -62,7 +62,6 @@
     "description": "本机连接 AI 与 Figma Design，编辑图层、变量和可播放的原型交互，附桌面插件与 Codex 安装程序。",
     "source": "owned",
     "category": "工作用",
-    "direction": "前端",
     "tags": ["Figma", "MCP", "原型", "设计", "figma-link-mcp"],
     "url": "https://github.com/handsome12138/skill-hub/blob/main/skills/figma-link-mcp/SKILL.md",
     "downloadUrl": "https://github.com/handsome12138/skill-hub/blob/main/docs/downloads/figma-link-mcp.zip?raw=true"
