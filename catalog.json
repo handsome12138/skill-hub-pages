@@ -30,7 +30,7 @@
   },
   {
     "name": "我的 Skill Hub",
-    "description": "记录技能库入口和维护流程，涵盖自有 Skill 打包、外源收录和 Pages 发布核对。",
+    "description": "维护 Skill Hub，打包自有 Skill、收录外源收藏、核对 Pages 发布并检查本地版本。",
     "source": "owned",
     "category": "工作用",
     "tags": ["技能库", "维护", "GitHub Pages", "myskillhub"],
